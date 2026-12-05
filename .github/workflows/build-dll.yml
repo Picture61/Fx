@@ -1,0 +1,17 @@
+name: Build FXR x86 DLL
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+      - name: Compile
+        shell: cmd
+        run: cl /LD /O2 /EHsc /arch:SSE2 fxr_engine.cpp user32.lib gdi32.lib /Fe:FXR_Mbsonic_x86.dll /link /MACHINE:X86
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FXR_Mbsonic_x86
+          path: FXR_Mbsonic_x86.dll
